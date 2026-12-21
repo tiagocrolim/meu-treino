@@ -327,29 +327,95 @@
     const exercises = state.splits[state.activeSplit];
     els.subtitle.textContent = `${exercises.length} exercício(s) • salvo offline`;
 
-    // Tabs de divisão
+    // Tabs de divisão + botão de apagar no treino ativo + botão '+' para novo treino
     els.splitTabs.innerHTML = "";
     splitNames.forEach((name) => {
-      const btn = document.createElement("button");
-      btn.className = "split-tab" + (name === state.activeSplit ? " active" : "");
-      btn.textContent = name;
-      btn.addEventListener("click", () => {
-        state.activeSplit = name;
-        saveState();
-        render();
+      const isActive = name === state.activeSplit;
+      const tab = document.createElement("div");
+      tab.className = "split-tab" + (isActive ? " active" : "");
+      tab.setAttribute("role", "button");
+      tab.tabIndex = 0;
+
+      const label = document.createElement("span");
+      label.textContent = name;
+      tab.appendChild(label);
+
+      tab.addEventListener("click", () => {
+        if (state.activeSplit !== name) {
+          state.activeSplit = name;
+          saveState();
+          render();
+        }
       });
-      els.splitTabs.appendChild(btn);
+
+      if (isActive) {
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "split-tab-del";
+        delBtn.title = `Apagar ${name}`;
+        delBtn.setAttribute("aria-label", `Apagar ${name}`);
+        delBtn.textContent = "✕";
+        delBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          if (confirm(`Apagar o treino "${name}" e todos os exercícios dele?`)) {
+            delete state.splits[name];
+            const remaining = Object.keys(state.splits);
+            state.activeSplit = remaining[0] || null;
+            saveState();
+            render();
+            showToast(`Treino "${name}" apagado.`);
+          }
+        });
+        tab.appendChild(delBtn);
+      }
+
+      els.splitTabs.appendChild(tab);
     });
+
+    const addSplitBtn = document.createElement("button");
+    addSplitBtn.type = "button";
+    addSplitBtn.className = "split-tab-add";
+    addSplitBtn.title = "Adicionar novo treino";
+    addSplitBtn.setAttribute("aria-label", "Adicionar novo treino");
+    addSplitBtn.textContent = "+";
+    addSplitBtn.addEventListener("click", () => {
+      const nextLetter = String.fromCharCode(65 + splitNames.length);
+      const suggested = `Treino ${nextLetter}`;
+      const newName = prompt("Nome do novo treino:", suggested)?.trim();
+      if (!newName) return;
+      if (state.splits[newName]) {
+        showToast("Já existe um treino com esse nome.");
+        return;
+      }
+      state.splits[newName] = [];
+      state.activeSplit = newName;
+      saveState();
+      render();
+      showToast(`Treino "${newName}" criado!`);
+    });
+    els.splitTabs.appendChild(addSplitBtn);
 
     // Progresso
     const total = exercises.length;
     const done = exercises.filter((ex) => ex.done).length;
     const pct = total ? Math.round((done / total) * 100) : 0;
-    els.progressLabel.textContent = `${done} de ${total} exercícios`;
+    els.progressLabel.textContent =
+      total > 0 && done === total
+        ? `${done} de ${total} exercícios • Tá pago ✓`
+        : `${done} de ${total} exercícios`;
     els.progressPercent.textContent = `${pct}%`;
     els.progressFill.style.width = `${pct}%`;
 
     // Lista compacta: 1 linha por exercício
+    if (exercises.length === 0) {
+      els.exerciseList.innerHTML = `
+        <div class="empty-split-msg">
+          Nenhum exercício neste treino ainda. Toque em <strong>+ Adicionar exercício</strong> abaixo.
+        </div>
+      `;
+      return;
+    }
+
     els.exerciseList.innerHTML = `
       <div class="list-header" aria-hidden="true">
         <span></span>
@@ -498,7 +564,7 @@
 
     saveState();
     render();
-    showToast("Treino salvo no histórico! 💪");
+    showToast("Tá pago ✓ Treino salvo no histórico!");
   }
 
   function renderHistory() {
