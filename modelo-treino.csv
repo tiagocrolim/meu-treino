@@ -1,12 +1,15 @@
-Treino;ExercÃ­cio;SÃ©ries;RepetiÃ§Ãµes;Carga;Descanso;ObservaÃ§Ãµes
-Treino A - Peito/TrÃ­ceps;Supino Reto com Barra;4;8-10;40;90s;Controlar a descida
-Treino A - Peito/TrÃ­ceps;Supino Inclinado com Halteres;3;10-12;16;60s;
-Treino A - Peito/TrÃ­ceps;Crucifixo na MÃ¡quina;3;12;35;60s;
-Treino A - Peito/TrÃ­ceps;TrÃ­ceps Corda na Polia;3;12-15;20;60s;
-Treino B - Costas/BÃ­ceps;Puxada Frontal;4;10;45;90s;
-Treino B - Costas/BÃ­ceps;Remada Curvada;3;10;40;90s;Manter coluna neutra
-Treino B - Costas/BÃ­ceps;Rosca Direta com Barra;3;10-12;20;60s;
-Treino C - Pernas/Ombros;Agachamento Livre;4;8-10;60;120s;
-Treino C - Pernas/Ombros;Leg Press 45Â°;3;12;120;90s;
-Treino C - Pernas/Ombros;Desenvolvimento com Halteres;3;10;14;60s;
-Treino C - Pernas/Ombros;ElevaÃ§Ã£o Lateral;3;15;8;45s;
+Treino;Exercício;Séries;Repetições;Carga;Descanso;Grupo Muscular
+Treino Geral;Agachamento (livre, Hack ou Leg Press 45°);3;8;40;60s;Quadríceps e glúteos
+Treino Geral;Mesa ou cadeira flexora;3;8;16;60s;Posteriores de coxa
+Treino Geral;Supino reto (halteres, barra ou máquina);3;8;35;60s;Peitoral
+Treino Geral;Puxada frontal aberta (pulley);3;8;20;60s;Costas (largura)
+Treino Geral;Desenvolvimento com halteres (sentado);3;8;20;60s;Ombros
+Treino Geral;Remada baixa (polia ou máquina);3;8;45;60s;Costas (espessura e postura)
+Treino Geral;Rosca direta (barra W ou halteres);3;8;20;60s;Bíceps
+Treino Geral;Tríceps na polia com corda;3;8;40;60s;Tríceps
+Treino Geral;Panturrilha em pé (máquina ou degrau);3;8;40;60s;Panturrilha
+Treino Geral;Prancha isométrica (ou abdominal na polia);3;8;0;60s;Core / Abdômen
+Treino Geral;Corrida;;20'';;;cardio
+;;;;;;
+;;;;;;
+;;;;;;
