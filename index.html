@@ -59,7 +59,7 @@
         <h2>Suba sua planilha de treino</h2>
         <p>
           Aceita arquivos <strong>.xlsx</strong> (Excel) ou <strong>.csv</strong> (Google Sheets)
-          com colunas como <em>Treino, Exercício, Séries, Repetições, Carga</em>.
+          com colunas como <em>Treino, Exercício, Séries, Repetições, Carga, Grupo Muscular</em>.
         </p>
 
         <label for="file-input" class="btn btn-primary btn-full">
@@ -175,6 +175,10 @@
         <label>
           Observações (opcional)
           <input type="text" id="new-ex-notes" placeholder="Ex.: Descanso 60s, pegada neutra" />
+        </label>
+        <label>
+          Grupo muscular (opcional)
+          <input type="text" id="new-ex-muscle" placeholder="Ex.: Peito, Costas, Pernas" />
         </label>
         <button type="submit" class="btn btn-primary btn-full">Salvar exercício</button>
       </form>

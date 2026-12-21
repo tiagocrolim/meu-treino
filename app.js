@@ -2,17 +2,17 @@
   const STORAGE_KEY = "meu_treino_pwa_v2";
 
   const SAMPLE_WORKOUT = [
-    { treino: "Treino A - Peito/Tríceps", exercicio: "Supino Reto com Barra", series: 4, repeticoes: "8-10", carga: 40, descanso: "90s", observacoes: "Controlar a descida" },
-    { treino: "Treino A - Peito/Tríceps", exercicio: "Supino Inclinado com Halteres", series: 3, repeticoes: "10-12", carga: 16, descanso: "60s", observacoes: "" },
-    { treino: "Treino A - Peito/Tríceps", exercicio: "Crucifixo na Máquina", series: 3, repeticoes: "12", carga: 35, descanso: "60s", observacoes: "" },
-    { treino: "Treino A - Peito/Tríceps", exercicio: "Tríceps Corda na Polia", series: 3, repeticoes: "12-15", carga: 20, descanso: "60s", observacoes: "" },
-    { treino: "Treino B - Costas/Bíceps", exercicio: "Puxada Frontal", series: 4, repeticoes: "10", carga: 45, descanso: "90s", observacoes: "" },
-    { treino: "Treino B - Costas/Bíceps", exercicio: "Remada Curvada", series: 3, repeticoes: "10", carga: 40, descanso: "90s", observacoes: "Coluna neutra" },
-    { treino: "Treino B - Costas/Bíceps", exercicio: "Rosca Direta com Barra", series: 3, repeticoes: "10-12", carga: 20, descanso: "60s", observacoes: "" },
-    { treino: "Treino C - Pernas/Ombros", exercicio: "Agachamento Livre", series: 4, repeticoes: "8-10", carga: 60, descanso: "120s", observacoes: "" },
-    { treino: "Treino C - Pernas/Ombros", exercicio: "Leg Press 45°", series: 3, repeticoes: "12", carga: 120, descanso: "90s", observacoes: "" },
-    { treino: "Treino C - Pernas/Ombros", exercicio: "Desenvolvimento com Halteres", series: 3, repeticoes: "10", carga: 14, descanso: "60s", observacoes: "" },
-    { treino: "Treino C - Pernas/Ombros", exercicio: "Elevação Lateral", series: 3, repeticoes: "15", carga: 8, descanso: "45s", observacoes: "" },
+    { treino: "Treino A - Peito/Tríceps", exercicio: "Supino Reto com Barra", series: 4, repeticoes: "8-10", carga: 40, descanso: "90s", observacoes: "Controlar a descida", grupoMuscular: "Peito" },
+    { treino: "Treino A - Peito/Tríceps", exercicio: "Supino Inclinado com Halteres", series: 3, repeticoes: "10-12", carga: 16, descanso: "60s", observacoes: "", grupoMuscular: "Peito" },
+    { treino: "Treino A - Peito/Tríceps", exercicio: "Crucifixo na Máquina", series: 3, repeticoes: "12", carga: 35, descanso: "60s", observacoes: "", grupoMuscular: "Peito" },
+    { treino: "Treino A - Peito/Tríceps", exercicio: "Tríceps Corda na Polia", series: 3, repeticoes: "12-15", carga: 20, descanso: "60s", observacoes: "", grupoMuscular: "Tríceps" },
+    { treino: "Treino B - Costas/Bíceps", exercicio: "Puxada Frontal", series: 4, repeticoes: "10", carga: 45, descanso: "90s", observacoes: "", grupoMuscular: "Costas" },
+    { treino: "Treino B - Costas/Bíceps", exercicio: "Remada Curvada", series: 3, repeticoes: "10", carga: 40, descanso: "90s", observacoes: "Coluna neutra", grupoMuscular: "Costas" },
+    { treino: "Treino B - Costas/Bíceps", exercicio: "Rosca Direta com Barra", series: 3, repeticoes: "10-12", carga: 20, descanso: "60s", observacoes: "", grupoMuscular: "Bíceps" },
+    { treino: "Treino C - Pernas/Ombros", exercicio: "Agachamento Livre", series: 4, repeticoes: "8-10", carga: 60, descanso: "120s", observacoes: "", grupoMuscular: "Pernas" },
+    { treino: "Treino C - Pernas/Ombros", exercicio: "Leg Press 45°", series: 3, repeticoes: "12", carga: 120, descanso: "90s", observacoes: "", grupoMuscular: "Pernas" },
+    { treino: "Treino C - Pernas/Ombros", exercicio: "Desenvolvimento com Halteres", series: 3, repeticoes: "10", carga: 14, descanso: "60s", observacoes: "", grupoMuscular: "Ombros" },
+    { treino: "Treino C - Pernas/Ombros", exercicio: "Elevação Lateral", series: 3, repeticoes: "15", carga: 8, descanso: "45s", observacoes: "", grupoMuscular: "Ombros" },
   ];
 
   let state = loadState();
@@ -104,12 +104,13 @@
       const name = pickField(row, ["exercicio", "exercise", "nome", "movimento"]);
       if (!name) continue;
 
-      const splitName = pickField(row, ["treino", "divisao", "dia", "grupo", "ficha", "split"]) || "Treino A";
+      const splitName = pickField(row, ["treino", "divisao", "dia", "ficha", "split"]) || "Treino A";
       const setsRaw = pickField(row, ["series", "serie", "sets", "set"]) || "3";
       const repsRaw = pickField(row, ["repetic", "reps", "rep"]) || "10";
       const weightRaw = pickField(row, ["carga", "peso", "kg", "weight"]);
       const restRaw = pickField(row, ["descanso", "pausa", "rest"]);
       const notesRaw = pickField(row, ["obs", "nota", "detalhe", "notes"]);
+      const muscleGroupRaw = pickField(row, ["grupo muscular", "grupomuscular", "musculo", "grupo", "muscle"]);
 
       const cleanWeight = weightRaw.replace(",", ".").replace(/[^\d.]/g, "");
 
@@ -123,6 +124,7 @@
         lastWeight: cleanWeight,
         rest: restRaw,
         notes: notesRaw,
+        muscleGroup: muscleGroupRaw,
         done: false,
       });
     }
@@ -194,7 +196,7 @@
           const sheetRows = XLSX.utils.sheet_to_json(sheet, { defval: "" });
           sheetRows.forEach((r) => {
             const hasSplitCol = Object.keys(r).some((k) =>
-              ["treino", "divisao", "dia", "grupo", "ficha", "split"].some((c) => normalizeKey(k).includes(c))
+              ["treino", "divisao", "dia", "ficha", "split"].some((c) => normalizeKey(k).includes(c))
             );
             if (!hasSplitCol && workbook.SheetNames.length > 1) {
               r.Treino = sheetName;
@@ -248,11 +250,11 @@
   }
 
   function downloadTemplateCSV() {
-    const headers = ["Treino", "Exercício", "Séries", "Repetições", "Carga", "Descanso", "Observações"];
+    const headers = ["Treino", "Exercício", "Séries", "Repetições", "Carga", "Descanso", "Observações", "Grupo Muscular"];
     const lines = [headers.join(";")];
     SAMPLE_WORKOUT.forEach((row) => {
       lines.push(
-        [row.treino, row.exercicio, row.series, row.repeticoes, row.carga, row.descanso, row.observacoes]
+        [row.treino, row.exercicio, row.series, row.repeticoes, row.carga, row.descanso, row.observacoes, row.grupoMuscular]
           .map(escapeCSV)
           .join(";")
       );
@@ -267,12 +269,12 @@
       showToast("Nenhuma planilha carregada para exportar.");
       return;
     }
-    const headers = ["Treino", "Exercício", "Séries", "Repetições", "Carga", "Descanso", "Observações"];
+    const headers = ["Treino", "Exercício", "Séries", "Repetições", "Carga", "Descanso", "Observações", "Grupo Muscular"];
     const lines = [headers.join(";")];
     splitNames.forEach((splitName) => {
       state.splits[splitName].forEach((ex) => {
         lines.push(
-          [splitName, ex.name, ex.sets, ex.reps, ex.weight || ex.lastWeight || "", ex.rest || "", ex.notes || ""]
+          [splitName, ex.name, ex.sets, ex.reps, ex.weight || ex.lastWeight || "", ex.rest || "", ex.notes || "", ex.muscleGroup || ""]
             .map(escapeCSV)
             .join(";")
         );
@@ -287,12 +289,12 @@
       showToast("Ainda não há treinos salvos no histórico.");
       return;
     }
-    const headers = ["Data", "Treino", "Exercício", "Séries", "Repetições", "Peso (kg)"];
+    const headers = ["Data", "Treino", "Exercício", "Séries", "Repetições", "Peso (kg)", "Grupo Muscular"];
     const lines = [headers.join(";")];
     state.history.forEach((entry) => {
       entry.exercises.forEach((ex) => {
         lines.push(
-          [entry.dateLabel, entry.split, ex.name, ex.sets || "", ex.reps || "", ex.weight || "0"]
+          [entry.dateLabel, entry.split, ex.name, ex.sets || "", ex.reps || "", ex.weight || "0", ex.muscleGroup || ""]
             .map(escapeCSV)
             .join(";")
         );
@@ -365,6 +367,7 @@
       const metaParts = [];
       if (ex.rest) metaParts.push(`⏱ ${escapeHtml(ex.rest)}`);
       if (ex.notes) metaParts.push(escapeHtml(ex.notes));
+      const muscleInline = ex.muscleGroup ? ` <span class="exercise-muscle">(${escapeHtml(ex.muscleGroup)})</span>` : "";
 
       const currentSets = String(ex.sets || "3");
       const setOptions = ["1", "2", "3", "4"];
@@ -378,7 +381,7 @@
           ${ex.done ? "✓" : ""}
         </button>
         <div class="exercise-info">
-          <p class="exercise-title">${escapeHtml(ex.name)}</p>
+          <p class="exercise-title">${escapeHtml(ex.name)}${muscleInline}</p>
           ${metaParts.length ? `<div class="exercise-sub">${metaParts.join(" • ")}</div>` : ""}
         </div>
         <select class="inline-input sets-select" aria-label="Séries de ${escapeAttr(ex.name)}">
@@ -473,6 +476,7 @@
         sets: ex.sets,
         reps: ex.reps,
         weight: ex.weight || "0",
+        muscleGroup: ex.muscleGroup || "",
       })),
     });
 
@@ -626,6 +630,7 @@
     const reps = document.getElementById("new-ex-reps").value.trim() || "10";
     const weight = document.getElementById("new-ex-weight").value.trim();
     const notes = document.getElementById("new-ex-notes").value.trim();
+    const muscleGroup = document.getElementById("new-ex-muscle").value.trim();
 
     if (!name) return;
 
@@ -638,6 +643,7 @@
       lastWeight: weight,
       rest: "",
       notes,
+      muscleGroup,
       done: false,
     });
 

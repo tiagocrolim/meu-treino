@@ -345,6 +345,12 @@ body {
   opacity: 0.85;
 }
 
+.exercise-muscle {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
 .exercise-sub {
   margin-top: 2px;
   font-size: 0.72rem;
