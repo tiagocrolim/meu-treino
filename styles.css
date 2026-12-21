@@ -319,39 +319,22 @@ body {
   border: 1px dashed var(--border);
 }
 
-/* Exercise List - 1 linha por exercício */
+/* Exercise List - compacto em 2 linhas internas para não espremer no celular */
 .exercise-list {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-}
-
-.list-header {
-  display: grid;
-  grid-template-columns: 34px 1fr 40px 50px 64px 24px;
-  gap: 5px;
-  padding: 0 8px 2px;
-  font-size: 0.68rem;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: var(--text-muted);
-}
-
-.list-header span:nth-child(3),
-.list-header span:nth-child(4),
-.list-header span:nth-child(5) {
-  text-align: center;
+  gap: 7px;
 }
 
 .exercise-row {
   display: grid;
-  grid-template-columns: 34px 1fr 40px 50px 64px 24px;
+  grid-template-columns: 36px 1fr;
   align-items: center;
-  gap: 5px;
+  gap: 10px;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
-  padding: 9px 8px;
+  padding: 8px 10px;
   transition: border-color 0.15s ease, background 0.15s ease;
 }
 
@@ -361,39 +344,18 @@ body {
 }
 
 .check-btn {
-  width: 34px;
-  height: 34px;
+  width: 36px;
+  height: 36px;
   border-radius: 9px;
   border: 1px solid var(--border);
   background: var(--surface-2);
   color: var(--text-muted);
-  font-size: 1rem;
+  font-size: 1.05rem;
   font-weight: 700;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-}
-
-.delete-row-btn {
-  width: 24px;
-  height: 32px;
-  border: none;
-  background: transparent;
-  color: var(--text-muted);
-  font-size: 0.9rem;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0;
-  opacity: 0.7;
-}
-
-.delete-row-btn:hover,
-.delete-row-btn:active {
-  color: var(--danger);
-  opacity: 1;
 }
 
 .check-btn.checked {
@@ -402,19 +364,26 @@ body {
   color: #052e16;
 }
 
-.exercise-info {
+.exercise-body {
   min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.exercise-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 6px;
 }
 
 .exercise-title {
   margin: 0;
-  font-size: 0.9rem;
+  font-size: 0.92rem;
   font-weight: 700;
-  line-height: 1.25;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
+  line-height: 1.2;
+  color: var(--text);
 }
 
 .exercise-row.done .exercise-title {
@@ -423,29 +392,61 @@ body {
 }
 
 .exercise-muscle {
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   font-weight: 500;
   color: var(--text-muted);
 }
 
-.exercise-sub {
-  margin-top: 2px;
-  font-size: 0.72rem;
+.delete-row-btn {
+  flex: 0 0 auto;
+  width: 22px;
+  height: 22px;
+  border: none;
+  background: transparent;
   color: var(--text-muted);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  font-size: 0.85rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  opacity: 0.65;
+}
+
+.delete-row-btn:hover,
+.delete-row-btn:active {
+  color: var(--danger);
+  opacity: 1;
+}
+
+.exercise-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: nowrap;
+}
+
+.ctrl-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.ctrl-label {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  font-weight: 600;
 }
 
 .inline-input {
-  width: 100%;
+  height: 30px;
   background: var(--bg);
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: 7px;
   color: var(--text);
-  font-size: 0.88rem;
+  font-size: 0.85rem;
   font-weight: 700;
-  padding: 8px 4px;
+  padding: 0 6px;
   text-align: center;
 }
 
@@ -455,29 +456,44 @@ body {
 }
 
 .sets-select {
+  width: 38px;
   appearance: none;
   -webkit-appearance: none;
   cursor: pointer;
   text-align-last: center;
 }
 
+.reps-input {
+  width: 54px;
+}
+
 .weight-box {
   position: relative;
-  display: flex;
+  display: inline-flex;
   align-items: center;
 }
 
 .weight-input {
-  padding: 8px 22px 8px 6px;
+  width: 68px;
+  padding: 0 22px 0 6px;
   text-align: right;
 }
 
 .weight-unit {
   position: absolute;
   right: 6px;
-  font-size: 0.7rem;
+  font-size: 0.68rem;
   color: var(--text-muted);
   pointer-events: none;
+}
+
+.exercise-meta-inline {
+  margin-left: auto;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .workout-footer-actions {

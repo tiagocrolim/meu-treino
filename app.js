@@ -406,7 +406,7 @@
     els.progressPercent.textContent = `${pct}%`;
     els.progressFill.style.width = `${pct}%`;
 
-    // Lista compacta: 1 linha por exercício
+    // Lista compacta: nome em cima + campos embaixo na mesma célula
     if (exercises.length === 0) {
       els.exerciseList.innerHTML = `
         <div class="empty-split-msg">
@@ -416,23 +416,14 @@
       return;
     }
 
-    els.exerciseList.innerHTML = `
-      <div class="list-header" aria-hidden="true">
-        <span></span>
-        <span>Exercício</span>
-        <span>Sér.</span>
-        <span>Reps</span>
-        <span>Peso</span>
-        <span></span>
-      </div>
-    `;
+    els.exerciseList.innerHTML = "";
 
     exercises.forEach((ex, exIndex) => {
       const row = document.createElement("div");
       row.className = "exercise-row" + (ex.done ? " done" : "");
 
       const metaParts = [];
-      if (ex.rest) metaParts.push(`⏱ ${escapeHtml(ex.rest)}`);
+      if (ex.rest) metaParts.push(`⏱${escapeHtml(ex.rest)}`);
       if (ex.notes) metaParts.push(escapeHtml(ex.notes));
       const muscleInline = ex.muscleGroup ? ` <span class="exercise-muscle">(${escapeHtml(ex.muscleGroup)})</span>` : "";
 
@@ -447,35 +438,45 @@
         <button type="button" class="check-btn ${ex.done ? "checked" : ""}" aria-label="Marcar ${escapeAttr(ex.name)} como feito">
           ${ex.done ? "✓" : ""}
         </button>
-        <div class="exercise-info">
-          <p class="exercise-title">${escapeHtml(ex.name)}${muscleInline}</p>
-          ${metaParts.length ? `<div class="exercise-sub">${metaParts.join(" • ")}</div>` : ""}
+        <div class="exercise-body">
+          <div class="exercise-top">
+            <p class="exercise-title">${escapeHtml(ex.name)}${muscleInline}</p>
+            <button type="button" class="delete-row-btn" title="Deletar exercício" aria-label="Deletar ${escapeAttr(ex.name)}">✕</button>
+          </div>
+          <div class="exercise-controls">
+            <label class="ctrl-group">
+              <span class="ctrl-label">Sér.</span>
+              <select class="inline-input sets-select" aria-label="Séries de ${escapeAttr(ex.name)}">
+                ${optionsHtml}
+              </select>
+            </label>
+            <label class="ctrl-group">
+              <span class="ctrl-label">Reps</span>
+              <input
+                type="text"
+                inputmode="numeric"
+                class="inline-input reps-input"
+                placeholder="10"
+                value="${escapeAttr(ex.reps)}"
+                aria-label="Repetições de ${escapeAttr(ex.name)}"
+              />
+            </label>
+            <div class="weight-box">
+              <input
+                type="number"
+                inputmode="decimal"
+                step="0.5"
+                min="0"
+                class="inline-input weight-input"
+                placeholder="0"
+                value="${escapeAttr(ex.weight)}"
+                aria-label="Peso de ${escapeAttr(ex.name)} em kg"
+              />
+              <span class="weight-unit">kg</span>
+            </div>
+            ${metaParts.length ? `<span class="exercise-meta-inline">${metaParts.join(" • ")}</span>` : ""}
+          </div>
         </div>
-        <select class="inline-input sets-select" aria-label="Séries de ${escapeAttr(ex.name)}">
-          ${optionsHtml}
-        </select>
-        <input
-          type="text"
-          inputmode="numeric"
-          class="inline-input reps-input"
-          placeholder="reps"
-          value="${escapeAttr(ex.reps)}"
-          aria-label="Repetições de ${escapeAttr(ex.name)}"
-        />
-        <div class="weight-box">
-          <input
-            type="number"
-            inputmode="decimal"
-            step="0.5"
-            min="0"
-            class="inline-input weight-input"
-            placeholder="0"
-            value="${escapeAttr(ex.weight)}"
-            aria-label="Peso de ${escapeAttr(ex.name)} em kg"
-          />
-          <span class="weight-unit">kg</span>
-        </div>
-        <button type="button" class="delete-row-btn" title="Deletar exercício" aria-label="Deletar ${escapeAttr(ex.name)}">✕</button>
       `;
 
       row.querySelector(".check-btn").addEventListener("click", () => {
