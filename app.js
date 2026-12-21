@@ -357,10 +357,11 @@
         <span>Sér.</span>
         <span>Reps</span>
         <span>Peso</span>
+        <span></span>
       </div>
     `;
 
-    exercises.forEach((ex) => {
+    exercises.forEach((ex, exIndex) => {
       const row = document.createElement("div");
       row.className = "exercise-row" + (ex.done ? " done" : "");
 
@@ -408,6 +409,7 @@
           />
           <span class="weight-unit">kg</span>
         </div>
+        <button type="button" class="delete-row-btn" title="Deletar exercício" aria-label="Deletar ${escapeAttr(ex.name)}">✕</button>
       `;
 
       row.querySelector(".check-btn").addEventListener("click", () => {
@@ -429,6 +431,15 @@
       row.querySelector(".weight-input").addEventListener("input", (e) => {
         ex.weight = e.target.value;
         saveState();
+      });
+
+      row.querySelector(".delete-row-btn").addEventListener("click", () => {
+        if (confirm(`Deletar "${ex.name}" deste treino?`)) {
+          exercises.splice(exIndex, 1);
+          saveState();
+          render();
+          showToast("Exercício deletado.");
+        }
       });
 
       els.exerciseList.appendChild(row);

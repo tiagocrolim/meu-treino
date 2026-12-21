@@ -272,8 +272,8 @@ body {
 
 .list-header {
   display: grid;
-  grid-template-columns: 36px 1fr 44px 54px 68px;
-  gap: 6px;
+  grid-template-columns: 34px 1fr 40px 50px 64px 24px;
+  gap: 5px;
   padding: 0 8px 2px;
   font-size: 0.68rem;
   text-transform: uppercase;
@@ -289,9 +289,9 @@ body {
 
 .exercise-row {
   display: grid;
-  grid-template-columns: 36px 1fr 44px 54px 68px;
+  grid-template-columns: 34px 1fr 40px 50px 64px 24px;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
@@ -305,18 +305,39 @@ body {
 }
 
 .check-btn {
-  width: 36px;
-  height: 36px;
-  border-radius: 10px;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
   border: 1px solid var(--border);
   background: var(--surface-2);
   color: var(--text-muted);
-  font-size: 1.05rem;
+  font-size: 1rem;
   font-weight: 700;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+}
+
+.delete-row-btn {
+  width: 24px;
+  height: 32px;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  opacity: 0.7;
+}
+
+.delete-row-btn:hover,
+.delete-row-btn:active {
+  color: var(--danger);
+  opacity: 1;
 }
 
 .check-btn.checked {
