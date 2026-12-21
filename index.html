@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Meu Treino</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="apple-touch-icon" href="icon.svg" />
+  <link rel="stylesheet" href="styles.css" />
+  <!-- SheetJS para ler planilhas .xlsx / .xls diretamente no navegador -->
+  <script defer src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-top">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">🏋️</span>
+        <div>
+          <h1>Meu Treino</h1>
+          <p id="header-subtitle" class="subtitle">Importe sua planilha para começar</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="btn-import" class="icon-btn" title="Importar planilha" aria-label="Importar planilha">
+          📂
+        </button>
+        <button id="btn-history" class="icon-btn" title="Histórico" aria-label="Histórico">
+          📅
+        </button>
+        <button id="btn-menu" class="icon-btn" title="Opções" aria-label="Opções">
+          ⚙️
+        </button>
+      </div>
+    </div>
+
+    <nav id="split-tabs" class="split-tabs" aria-label="Divisões de treino"></nav>
+
+    <div id="progress-wrapper" class="progress-wrapper hidden">
+      <div class="progress-info">
+        <span id="progress-label">0 de 0 exercícios</span>
+        <span id="progress-percent">0%</span>
+      </div>
+      <div class="progress-bar">
+        <div id="progress-fill" class="progress-fill" style="width: 0%"></div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="main-content">
+    <!-- Estado vazio inicial -->
+    <section id="empty-state" class="empty-state">
+      <div class="empty-card">
+        <div class="empty-emoji">📋</div>
+        <h2>Suba sua planilha de treino</h2>
+        <p>
+          Aceita arquivos <strong>.xlsx</strong> (Excel) ou <strong>.csv</strong> (Google Sheets)
+          com colunas como <em>Treino, Exercício, Séries, Repetições, Carga</em>.
+        </p>
+
+        <label for="file-input" class="btn btn-primary btn-full">
+          📂 Escolher planilha (.xlsx ou .csv)
+        </label>
+        <button id="btn-load-sample" class="btn btn-secondary btn-full">
+          ⚡ Carregar treino exemplo (A / B / C)
+        </button>
+        <button id="btn-download-template" class="btn btn-ghost btn-full">
+          ⬇️ Baixar planilha modelo (.csv)
+        </button>
+      </div>
+    </section>
+
+    <!-- Lista de exercícios do treino selecionado -->
+    <section id="workout-view" class="workout-view hidden">
+      <div id="exercise-list" class="exercise-list"></div>
+
+      <div class="workout-footer-actions">
+        <button id="btn-add-exercise" class="btn btn-secondary btn-full">
+          + Adicionar exercício
+        </button>
+        <button id="btn-finish-workout" class="btn btn-success btn-full">
+          ✅ Finalizar treino e salvar no histórico
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Input de arquivo oculto -->
+  <input
+    id="file-input"
+    type="file"
+    accept=".csv,.xlsx,.xls,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel"
+    class="hidden"
+  />
+
+  <!-- Barra fixa do cronômetro de descanso -->
+  <div id="timer-bar" class="timer-bar hidden" role="region" aria-label="Cronômetro de descanso">
+    <div class="timer-left">
+      <span class="timer-label">Descanso</span>
+      <span id="timer-display" class="timer-display">01:00</span>
+    </div>
+    <div class="timer-presets">
+      <button class="chip-btn" data-seconds="45">45s</button>
+      <button class="chip-btn" data-seconds="60">60s</button>
+      <button class="chip-btn" data-seconds="90">90s</button>
+      <button class="chip-btn" data-seconds="120">2m</button>
+    </div>
+    <div class="timer-controls">
+      <button id="timer-toggle" class="icon-btn small" aria-label="Iniciar ou pausar">▶️</button>
+      <button id="timer-reset" class="icon-btn small" aria-label="Zerar">↺</button>
+    </div>
+  </div>
+
+  <!-- Modal: Histórico -->
+  <div id="modal-history" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="history-title">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="history-title">Histórico de Treinos</h2>
+        <button class="icon-btn small close-modal" data-close="modal-history" aria-label="Fechar">✕</button>
+      </div>
+      <div id="history-list" class="modal-body"></div>
+      <div class="modal-footer">
+        <button id="btn-export-history" class="btn btn-primary btn-full">⬇️ Exportar histórico (.csv)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Opções / Backup -->
+  <div id="modal-menu" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="menu-title">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="menu-title">Opções</h2>
+        <button class="icon-btn small close-modal" data-close="modal-menu" aria-label="Fechar">✕</button>
+      </div>
+      <div class="modal-body menu-actions">
+        <button id="menu-import" class="btn btn-primary btn-full">📂 Importar nova planilha (.xlsx / .csv)</button>
+        <button id="menu-export-plan" class="btn btn-secondary btn-full">📤 Exportar planilha atual com pesos (.csv)</button>
+        <button id="menu-download-template" class="btn btn-secondary btn-full">⬇️ Baixar planilha modelo (.csv)</button>
+        <button id="menu-uncheck-all" class="btn btn-secondary btn-full">🔄 Desmarcar exercícios deste treino</button>
+        <button id="menu-reset-all" class="btn btn-danger btn-full">🗑️ Apagar todos os dados</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Adicionar exercício -->
+  <div id="modal-add-exercise" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="add-ex-title">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="add-ex-title">Novo Exercício</h2>
+        <button class="icon-btn small close-modal" data-close="modal-add-exercise" aria-label="Fechar">✕</button>
+      </div>
+      <form id="form-add-exercise" class="modal-body form-stack">
+        <label>
+          Nome do exercício
+          <input type="text" id="new-ex-name" placeholder="Ex.: Supino inclinado com halteres" required />
+        </label>
+        <div class="form-row">
+          <label>
+            Séries
+            <input type="number" id="new-ex-sets" min="1" max="12" value="3" required />
+          </label>
+          <label>
+            Repetições
+            <input type="text" id="new-ex-reps" placeholder="10-12" value="10" required />
+          </label>
+          <label>
+            Carga (kg)
+            <input type="number" id="new-ex-weight" step="0.5" min="0" placeholder="0" />
+          </label>
+        </div>
+        <label>
+          Observações (opcional)
+          <input type="text" id="new-ex-notes" placeholder="Ex.: Descanso 60s, pegada neutra" />
+        </label>
+        <button type="submit" class="btn btn-primary btn-full">Salvar exercício</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast de aviso -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+</body>
+</html>
